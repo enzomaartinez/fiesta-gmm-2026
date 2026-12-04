@@ -633,7 +633,7 @@ button.chip-link { font: inherit; font-weight: 600; font-size: 15px; }
       <p class="organiza rv" style="--d:1.5s">Talento Humano &amp; Procesos y Transformación</p>
     </div>
 
-    <div class="vitrina rv der" style="--d:.5s" id="vitrina" aria-roledescription="carrusel" aria-label="Las siete empresas del grupo">
+    <div class="vitrina rv der" style="--d:.5s" id="vitrina" aria-roledescription="carrusel" aria-label="Las empresas del grupo">
       <div class="vit-top"><span id="vCount">01 / 07</span><span class="vit-tag" id="vTag">OIL &amp; GAS</span></div>
       <div class="vit-card" id="vCard">
         <div class="vit-escena" id="vEscena"></div>
@@ -646,7 +646,7 @@ button.chip-link { font: inherit; font-weight: 600; font-size: 15px; }
 </section>
 
 <section class="logos" aria-label="Logos de las empresas">
-  <p>SIETE EMPRESAS · UN MISMO EQUIPO</p>
+  <p>VARIAS EMPRESAS · UN MISMO EQUIPO</p>
   <div class="marq" id="marq"></div>
 </section>
 
@@ -654,7 +654,7 @@ button.chip-link { font: inherit; font-weight: 600; font-size: 15px; }
   <div class="wrap cab">
     <div>
       <p class="eyebrow rv">UN SOLO ECOSISTEMA</p>
-      <h2 class="h2 rv" style="--d:.1s" id="tEmp">Siete empresas, <b>un mismo mundo</b></h2>
+      <h2 class="h2 rv" style="--d:.1s" id="tEmp">Varias empresas, <b>un mismo mundo</b></h2>
     </div>
     <p class="txt rv" style="--d:.2s">Del río a la ruta y de la ruta a tu casa: cada empresa mueve una parte de lo que hacemos juntos. Tocá cada logo para conocerla.</p>
   </div>
@@ -4932,7 +4932,7 @@ button.chip-link { font: inherit; font-weight: 600; font-size: 15px; }
 }</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-/* ===== Escenas de las siete empresas (réplica de las animaciones del onboarding) ===== */
+/* ===== Escenas de las empresas (réplica de las animaciones del onboarding) ===== */
 const S = (anim, origin, fillBox) => ` style="animation:${anim}${origin ? `;transform-origin:${origin}` : ""}${fillBox ? ";transform-box:fill-box" : ""}"`;
 const sol = (cx, cy, r, a, col = "#FFD84D") => {
   let l = "";
@@ -5059,7 +5059,7 @@ const EMPRESAS = [
   { nombre: "Alma Nova", rubro: "TECNOLOGÍA", color: "#0F1020" }
 ];
 
-/* ===== Ecosistema: las siete empresas en un mismo paisaje ===== */
+/* ===== Ecosistema: las empresas en un mismo paisaje ===== */
 function ecosistema() {
   const A = (anim, origin) => ` style="animation:${anim};transform-box:fill-box;transform-origin:${origin || "50% 50%"}"`;
   const W = 1600;
@@ -5142,7 +5142,7 @@ function ecosistema() {
   const ola = (y, op, dur) => `<path d="M-80 ${y} ${"q20 -6 40 0 t40 0 ".repeat(22)}V640 H-80Z" fill="#fff" opacity="${op}"${A(`eco-wave ${dur}s linear infinite`, "0 0")}/>`;
   let lineas = ""; for (let i = 0; i < 20; i++) lineas += `<rect x="${i * 90}" y="503" width="44" height="5" rx="2.5" fill="#f7f7f5" opacity=".75"/>`;
 
-  return `<svg viewBox="0 0 1600 640" class="eco-svg" role="img" aria-label="Paisaje con las siete empresas del grupo conectadas entre sí">
+  return `<svg viewBox="0 0 1600 640" class="eco-svg" role="img" aria-label="Paisaje con las empresas del grupo conectadas entre sí">
   <defs>
     <linearGradient id="ecoCielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#221C86"/><stop offset=".55" stop-color="#1800AD"/><stop offset="1" stop-color="#3a2bd6"/></linearGradient>
     <linearGradient id="ecoRio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1400F0"/><stop offset="1" stop-color="#0c0a5c"/></linearGradient>
