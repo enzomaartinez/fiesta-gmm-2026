@@ -5930,8 +5930,25 @@ function ecosistema() {
       btn.textContent = sonando ? "🔊" : "🔇"; btn.setAttribute("aria-label", sonando ? "Silenciar música" : "Activar música");
       btnIntro.textContent = sonando ? "🔊 Música activada" : "🎵 Activar música"; btnIntro.setAttribute("aria-pressed", String(sonando));
     }
-    async function prender() {
+    // iPhone: que suene aunque el teléfono esté en modo silencio, y desbloquear el audio dentro del mismo toque
+    let silencio = null;
+    function desbloquear() {
+      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+      if (!silencio) {
+        // WAV silencioso de 0,1 s: reproducirlo pone a Safari en modo "reproducción", que ignora la tecla de silencio
+        const n = 800, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+        w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+        silencio = new Audio(URL.createObjectURL(new Blob([b], { type: "audio/wav" })));
+        silencio.loop = true; silencio.setAttribute("playsinline", ""); silencio.volume = 0.01;
+      }
+      try { const pr = silencio.play(); if (pr) pr.catch(() => {}); } catch (e) {}
       if (!ctx) preparar();
+      try { ctx.resume(); } catch (e) {}
+      try { const src = ctx.createBufferSource(); src.buffer = ctx.createBuffer(1, 1, 22050); src.connect(ctx.destination); src.start(0); } catch (e) {}
+    }
+    async function prender() {
+      desbloquear();
       try { await ctx.resume(); } catch (e) { return; }
       if (!iniciado) { iniciado = true; paso = 0; compas = 0; proximo = ctx.currentTime + .08; }
       else proximo = Math.max(proximo, ctx.currentTime + .05);
@@ -5943,7 +5960,7 @@ function ecosistema() {
       if (!ctx) return;
       master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(0, ctx.currentTime, .15);
       clearInterval(timer); timer = null; sonando = false; pintar();
-      setTimeout(() => { if (!sonando) ctx.suspend(); }, 600);
+      setTimeout(() => { if (!sonando) { ctx.suspend(); if (silencio) silencio.pause(); } }, 600);
     }
     const alternar = () => sonando ? apagar() : prender();
     btn.addEventListener("click", alternar);
@@ -5954,11 +5971,16 @@ function ecosistema() {
       if (!primera || ev.target.closest("#musicaIntro, #musicaBtn")) return;
       primera = false; prender();
     };
-    $("intro").addEventListener("pointerdown", alPrimerToque);
+    $("intro").addEventListener("click", alPrimerToque);
+    $("intro").addEventListener("touchend", alPrimerToque, { passive: true });
+    // Si el teléfono no dejó arrancar el sonido, reintentar con el siguiente toque
+    const reintentar = () => { if (sonando && ctx && ctx.state !== "running") desbloquear(); };
+    document.addEventListener("touchend", reintentar, { passive: true });
+    document.addEventListener("click", reintentar);
     document.addEventListener("visibilitychange", () => {
       if (!ctx || !sonando) return;
       if (document.hidden) { clearInterval(timer); ctx.suspend(); }
-      else ctx.resume().then(() => { proximo = ctx.currentTime + .05; clearInterval(timer); timer = setInterval(reloj, 25); });
+      else (silencio && silencio.play().catch(() => {}), ctx.resume()).then(() => { proximo = ctx.currentTime + .05; clearInterval(timer); timer = setInterval(reloj, 25); });
     });
   })();
 
